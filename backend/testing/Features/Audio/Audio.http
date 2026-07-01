@@ -1,0 +1,55 @@
+@host = https://localhost:7277
+@accessToken = paste-vendor-or-admin-access-token-here
+@adminToken = paste-admin-access-token-here
+@poiId = paste-poi-id-here
+@audioId = paste-audio-id-here
+
+GET {{host}}/api/audio/languages
+###
+
+GET {{host}}/api/pois/{{poiId}}/audio?lang=vi
+###
+
+GET {{host}}/api/audio/{{audioId}}
+###
+
+POST {{host}}/api/pois/{{poiId}}/audio
+Authorization: Bearer {{accessToken}}
+Content-Type: application/json
+
+{
+  "language": "vi",
+  "text": "Day la noi dung thuyet minh mau cho dia diem.",
+  "voiceId": "vi-VN-HoaiMyNeural",
+  "fileUrl": "https://example.com/audio/sample.mp3"
+}
+###
+
+PUT {{host}}/api/audio/{{audioId}}
+Authorization: Bearer {{accessToken}}
+Content-Type: application/json
+
+{
+  "text": "Updated narration text.",
+  "voiceId": "vi-VN-NamMinhNeural"
+}
+###
+
+POST {{host}}/api/audio/{{audioId}}/generate
+Authorization: Bearer {{adminToken}}
+###
+
+PATCH {{host}}/api/audio/{{audioId}}/approve
+Authorization: Bearer {{adminToken}}
+###
+
+PATCH {{host}}/api/audio/{{audioId}}/reject
+Authorization: Bearer {{adminToken}}
+###
+
+GET {{host}}/api/audio/pack-manifest?lang=vi
+###
+
+DELETE {{host}}/api/audio/{{audioId}}
+Authorization: Bearer {{adminToken}}
+###

@@ -1,0 +1,56 @@
+@host = https://localhost:7277
+@adminToken = paste-admin-access-token-here
+@vendorToken = paste-vendor-access-token-here
+@shopId = paste-shop-id-here
+@poiId = paste-poi-id-here
+
+POST {{host}}/api/analytics/events
+Content-Type: application/json
+
+{
+  "anonymousId": "guest-device-001",
+  "sessionId": "session-001",
+  "events": [
+    {
+      "type": "poi_view",
+      "poiId": "{{poiId}}",
+      "occurredAt": "2026-06-24T10:00:00Z",
+      "metadata": {
+        "source": "manual-test"
+      }
+    }
+  ]
+}
+###
+
+GET {{host}}/api/analytics/overview
+Authorization: Bearer {{adminToken}}
+###
+
+GET {{host}}/api/analytics/traffic
+Authorization: Bearer {{adminToken}}
+###
+
+GET {{host}}/api/analytics/pois?limit=20
+Authorization: Bearer {{adminToken}}
+###
+
+GET {{host}}/api/analytics/shops/{{shopId}}
+Authorization: Bearer {{vendorToken}}
+###
+
+GET {{host}}/api/analytics/heatmap
+Authorization: Bearer {{adminToken}}
+###
+
+GET {{host}}/api/analytics/qr?limit=20
+Authorization: Bearer {{adminToken}}
+###
+
+GET {{host}}/api/analytics/export?type=overview
+Authorization: Bearer {{adminToken}}
+###
+
+GET {{host}}/api/analytics/export?type=pois
+Authorization: Bearer {{adminToken}}
+###

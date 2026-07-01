@@ -1,0 +1,22 @@
+@host = https://localhost:7277
+@guestId = guest-device-001
+@poiId = paste-poi-id-here
+@favoriteId = paste-favorite-id-here
+
+GET {{host}}/api/favorites?guestId={{guestId}}&lang=vi
+###
+
+POST {{host}}/api/favorites
+Content-Type: application/json
+
+{
+  "guestId": "{{guestId}}",
+  "poiId": "{{poiId}}"
+}
+###
+
+DELETE {{host}}/api/favorites/{{favoriteId}}
+###
+
+DELETE {{host}}/api/favorites?guestId={{guestId}}&poiId={{poiId}}
+###

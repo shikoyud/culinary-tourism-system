@@ -1,0 +1,59 @@
+@host = https://localhost:7277
+@adminToken = paste-admin-access-token-here
+@vendorId = paste-vendor-id-here
+@poiId = paste-poi-id-here
+
+GET {{host}}/api/admin/dashboard
+Authorization: Bearer {{adminToken}}
+###
+
+GET {{host}}/api/admin/pending/vendors
+Authorization: Bearer {{adminToken}}
+###
+
+PATCH {{host}}/api/admin/vendors/{{vendorId}}/approve
+Authorization: Bearer {{adminToken}}
+###
+
+PATCH {{host}}/api/admin/vendors/{{vendorId}}/reject
+Authorization: Bearer {{adminToken}}
+Content-Type: application/json
+
+{
+  "reason": "Registration information is incomplete."
+}
+###
+
+GET {{host}}/api/admin/pending/pois
+Authorization: Bearer {{adminToken}}
+###
+
+PATCH {{host}}/api/admin/pois/{{poiId}}/approve
+Authorization: Bearer {{adminToken}}
+###
+
+PATCH {{host}}/api/admin/pois/{{poiId}}/reject
+Authorization: Bearer {{adminToken}}
+Content-Type: application/json
+
+{
+  "reason": "POI needs better location or content details."
+}
+###
+
+GET {{host}}/api/admin/pending/audio
+Authorization: Bearer {{adminToken}}
+###
+
+GET {{host}}/api/admin/settings
+Authorization: Bearer {{adminToken}}
+###
+
+PUT {{host}}/api/admin/settings/default-language
+Authorization: Bearer {{adminToken}}
+Content-Type: application/json
+
+{
+  "value": "vi"
+}
+###

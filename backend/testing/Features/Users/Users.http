@@ -1,0 +1,78 @@
+@host = https://localhost:7277
+@accessToken = paste-admin-or-user-access-token-here
+@adminToken = paste-admin-access-token-here
+@userId = paste-user-id-here
+@shopId = paste-shop-id-here
+
+GET {{host}}/api/users/me
+Authorization: Bearer {{accessToken}}
+###
+
+PUT {{host}}/api/users/me
+Authorization: Bearer {{accessToken}}
+Content-Type: application/json
+
+{
+  "fullName": "Updated Name",
+  "email": "updated@example.com"
+}
+###
+
+GET {{host}}/api/users?role=1&isActive=false&page=1&pageSize=20
+Authorization: Bearer {{adminToken}}
+###
+
+POST {{host}}/api/users
+Authorization: Bearer {{adminToken}}
+Content-Type: application/json
+
+{
+  "username": "vendor01",
+  "fullName": "Vendor One",
+  "email": "vendor01@example.com",
+  "password": "password123",
+  "role": 1,
+  "isActive": true,
+  "shopIds": [
+    "{{shopId}}"
+  ]
+}
+###
+
+GET {{host}}/api/users/{{userId}}
+Authorization: Bearer {{adminToken}}
+###
+
+PUT {{host}}/api/users/{{userId}}
+Authorization: Bearer {{adminToken}}
+Content-Type: application/json
+
+{
+  "fullName": "Vendor One Updated",
+  "role": 1,
+  "isActive": true
+}
+###
+
+PATCH {{host}}/api/users/{{userId}}/activate
+Authorization: Bearer {{adminToken}}
+###
+
+PATCH {{host}}/api/users/{{userId}}/deactivate
+Authorization: Bearer {{adminToken}}
+###
+
+PUT {{host}}/api/users/{{userId}}/shops
+Authorization: Bearer {{adminToken}}
+Content-Type: application/json
+
+{
+  "shopIds": [
+    "{{shopId}}"
+  ]
+}
+###
+
+DELETE {{host}}/api/users/{{userId}}
+Authorization: Bearer {{adminToken}}
+###

@@ -1,0 +1,14 @@
+@host = https://localhost:7277
+@categoryId = 1
+
+GET {{host}}/api/categories
+###
+
+GET {{host}}/api/categories/{{categoryId}}
+###
+
+GET {{host}}/api/pois?categoryId={{categoryId}}&lang=vi
+###
+
+GET {{host}}/api/pois?zoneType={{categoryId}}&lang=vi
+###

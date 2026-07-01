@@ -1,0 +1,40 @@
+@baseUrl = http://localhost:5151
+@adminToken = replace-with-admin-access-token
+@poiId = replace-with-poi-id
+@reviewId = replace-with-review-id
+
+### List approved POI reviews
+GET {{baseUrl}}/api/pois/{{poiId}}/reviews
+
+### Submit a review for moderation
+POST {{baseUrl}}/api/pois/{{poiId}}/reviews
+Content-Type: application/json
+
+{
+  "guestId": "guest-device-001",
+  "rating": 5,
+  "comment": "Great stop on the tour."
+}
+
+### Update or moderate review
+PUT {{baseUrl}}/api/reviews/{{reviewId}}
+Authorization: Bearer {{adminToken}}
+Content-Type: application/json
+
+{
+  "rating": 4,
+  "comment": "Approved after moderation.",
+  "isApproved": true
+}
+
+### Approve review
+PATCH {{baseUrl}}/api/reviews/{{reviewId}}/approve
+Authorization: Bearer {{adminToken}}
+
+### Reject review
+PATCH {{baseUrl}}/api/reviews/{{reviewId}}/reject
+Authorization: Bearer {{adminToken}}
+
+### Delete review
+DELETE {{baseUrl}}/api/reviews/{{reviewId}}
+Authorization: Bearer {{adminToken}}

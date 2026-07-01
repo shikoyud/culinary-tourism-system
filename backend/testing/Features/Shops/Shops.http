@@ -1,0 +1,94 @@
+@host = https://localhost:7277
+@accessToken = paste-vendor-or-admin-access-token-here
+@adminToken = paste-admin-access-token-here
+@shopId = paste-shop-id-here
+@shopHourId = paste-shop-hour-id-here
+
+GET {{host}}/api/shops?page=1&pageSize=20
+###
+
+GET {{host}}/api/shops?keyword=quan&includePois=true&lang=vi
+###
+
+GET {{host}}/api/shops/{{shopId}}?lang=vi
+###
+
+GET {{host}}/api/shops/my?includePois=true
+Authorization: Bearer {{accessToken}}
+###
+
+POST {{host}}/api/shops
+Authorization: Bearer {{adminToken}}
+Content-Type: application/json
+
+{
+  "name": "Sample Shop",
+  "address": "Vinh Khanh Street, District 4",
+  "phoneNumber": "0900000000",
+  "imageUrl": "https://example.com/shop.jpg"
+}
+###
+
+PUT {{host}}/api/shops/{{shopId}}
+Authorization: Bearer {{accessToken}}
+Content-Type: application/json
+
+{
+  "name": "Updated Sample Shop",
+  "address": "Updated address",
+  "phoneNumber": "0911111111"
+}
+###
+
+GET {{host}}/api/shops/{{shopId}}/hours
+###
+
+PUT {{host}}/api/shops/{{shopId}}/hours
+Authorization: Bearer {{accessToken}}
+Content-Type: application/json
+
+{
+  "hours": [
+    {
+      "dayOfWeek": 1,
+      "openTime": "09:00:00",
+      "closeTime": "22:00:00"
+    },
+    {
+      "dayOfWeek": 2,
+      "openTime": "09:00:00",
+      "closeTime": "22:00:00"
+    }
+  ]
+}
+###
+
+POST {{host}}/api/shops/{{shopId}}/hours
+Authorization: Bearer {{accessToken}}
+Content-Type: application/json
+
+{
+  "dayOfWeek": 3,
+  "openTime": "09:00:00",
+  "closeTime": "22:00:00"
+}
+###
+
+PUT {{host}}/api/shop-hours/{{shopHourId}}
+Authorization: Bearer {{accessToken}}
+Content-Type: application/json
+
+{
+  "dayOfWeek": 3,
+  "openTime": "10:00:00",
+  "closeTime": "21:30:00"
+}
+###
+
+DELETE {{host}}/api/shop-hours/{{shopHourId}}
+Authorization: Bearer {{accessToken}}
+###
+
+DELETE {{host}}/api/shops/{{shopId}}
+Authorization: Bearer {{adminToken}}
+###

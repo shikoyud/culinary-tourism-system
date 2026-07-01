@@ -1,0 +1,49 @@
+@host = https://localhost:7277
+@adminToken = paste-admin-access-token-here
+@qrId = paste-qr-id-here
+@token = paste-raw-token-here
+@poiId = paste-public-poi-id-here
+
+POST {{host}}/api/qrcode
+Authorization: Bearer {{adminToken}}
+Content-Type: application/json
+
+{
+  "targetType": "poi",
+  "targetId": "{{poiId}}",
+  "label": "Main QR for sample POI",
+  "maxUses": 100
+}
+###
+
+GET {{host}}/api/qrcode?targetType=poi&isActive=true&page=1&pageSize=20
+Authorization: Bearer {{adminToken}}
+###
+
+GET {{host}}/api/qrcode/{{qrId}}
+Authorization: Bearer {{adminToken}}
+###
+
+POST {{host}}/api/qrcode/scan
+Content-Type: application/json
+
+{
+  "token": "{{token}}"
+}
+###
+
+PATCH {{host}}/api/qrcode/{{qrId}}/deactivate
+Authorization: Bearer {{adminToken}}
+###
+
+PATCH {{host}}/api/qrcode/{{qrId}}/activate
+Authorization: Bearer {{adminToken}}
+###
+
+POST {{host}}/api/qrcode/{{qrId}}/regenerate
+Authorization: Bearer {{adminToken}}
+###
+
+DELETE {{host}}/api/qrcode/{{qrId}}
+Authorization: Bearer {{adminToken}}
+###

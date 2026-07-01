@@ -1,0 +1,91 @@
+@host = https://localhost:7277
+@adminToken = paste-admin-access-token-here
+@tourId = paste-tour-id-here
+@poiId = paste-poi-id-here
+@poiId2 = paste-second-poi-id-here
+
+GET {{host}}/api/tours?lang=vi&page=1&pageSize=20
+###
+
+GET {{host}}/api/tours?keyword=food&includePois=true&lang=en
+###
+
+GET {{host}}/api/tours/{{tourId}}?lang=vi
+###
+
+POST {{host}}/api/tours
+Authorization: Bearer {{adminToken}}
+Content-Type: application/json
+
+{
+  "name": "Sample Food Tour",
+  "imageUrl": "https://example.com/tour.jpg",
+  "duration": 90
+}
+###
+
+PUT {{host}}/api/tours/{{tourId}}
+Authorization: Bearer {{adminToken}}
+Content-Type: application/json
+
+{
+  "name": "Updated Food Tour",
+  "duration": 120
+}
+###
+
+GET {{host}}/api/tours/{{tourId}}/pois?lang=vi
+###
+
+PUT {{host}}/api/tours/{{tourId}}/pois
+Authorization: Bearer {{adminToken}}
+Content-Type: application/json
+
+{
+  "pois": [
+    {
+      "poiId": "{{poiId}}",
+      "orderIndex": 1
+    },
+    {
+      "poiId": "{{poiId2}}",
+      "orderIndex": 2
+    }
+  ]
+}
+###
+
+POST {{host}}/api/tours/{{tourId}}/pois/{{poiId}}
+Authorization: Bearer {{adminToken}}
+Content-Type: application/json
+
+{
+  "poiId": "{{poiId}}",
+  "orderIndex": 3
+}
+###
+
+DELETE {{host}}/api/tours/{{tourId}}/pois/{{poiId}}
+Authorization: Bearer {{adminToken}}
+###
+
+GET {{host}}/api/tours/{{tourId}}/translations
+###
+
+PUT {{host}}/api/tours/{{tourId}}/translations/en
+Authorization: Bearer {{adminToken}}
+Content-Type: application/json
+
+{
+  "name": "English Food Tour",
+  "description": "A curated food walk through District 4."
+}
+###
+
+DELETE {{host}}/api/tours/{{tourId}}/translations/en
+Authorization: Bearer {{adminToken}}
+###
+
+DELETE {{host}}/api/tours/{{tourId}}
+Authorization: Bearer {{adminToken}}
+###

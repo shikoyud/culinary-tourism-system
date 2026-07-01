@@ -1,0 +1,66 @@
+@host = https://localhost:7277
+@accessToken = paste-access-token-here
+@poiId = paste-poi-id-here
+@shopId = paste-shop-id-here
+
+GET {{host}}/api/pois?lang=vi&page=1&pageSize=20
+###
+
+GET {{host}}/api/pois?keyword=pho&lang=vi
+###
+
+GET {{host}}/api/pois?lat=10.758&lng=106.706&radius=1000&sort=distance
+###
+
+GET {{host}}/api/pois/{{poiId}}?lang=vi
+###
+
+GET {{host}}/api/pois/my
+Authorization: Bearer {{accessToken}}
+###
+
+POST {{host}}/api/pois
+Authorization: Bearer {{accessToken}}
+Content-Type: application/json
+
+{
+  "shopId": "{{shopId}}",
+  "name": "Sample POI",
+  "imageUrl": "https://example.com/sample.jpg",
+  "latitude": 10.758,
+  "longitude": 106.706,
+  "radius": 80,
+  "orderIndex": 1,
+  "zoneType": 1,
+  "isMain": false,
+  "activeTime": 60
+}
+###
+
+PUT {{host}}/api/pois/{{poiId}}
+Authorization: Bearer {{accessToken}}
+Content-Type: application/json
+
+{
+  "name": "Updated Sample POI",
+  "radius": 100,
+  "orderIndex": 2
+}
+###
+
+PUT {{host}}/api/pois/{{poiId}}/translations/en
+Authorization: Bearer {{accessToken}}
+Content-Type: application/json
+
+{
+  "description": "English description for this POI."
+}
+###
+
+PATCH {{host}}/api/pois/{{poiId}}/activate
+Authorization: Bearer {{accessToken}}
+###
+
+DELETE {{host}}/api/pois/{{poiId}}
+Authorization: Bearer {{accessToken}}
+###
